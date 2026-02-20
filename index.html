@@ -1,0 +1,1311 @@
+.profile-dropdown {
+  display: none;
+  position: absolute;
+  top: 70px;
+  right: 0;
+  background: #1e293b;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  min-width: 170px;
+  z-index: 1200;
+  padding: 12px 0;
+}
+.profile-dropdown.show {
+  display: block;
+}
+.profile-dropdown a {
+  display: block;
+  padding: 14px 28px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+.profile-dropdown a:hover {
+  background: #38bdf8;
+  color: #0f172a;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geospatial AI Platform</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ================= CONVERSION SECTION ================= */
+
+.conversion-section {
+  padding: 160px 0;
+  background: linear-gradient(rgba(15,23,42,0.95), rgba(15,23,42,0.95)),
+              url('conversion-bg.png') center/cover no-repeat;
+  text-align: center;
+}
+
+.conversion-section h2 {
+  font-size: 42px;
+  margin-bottom: 20px;
+}
+
+.conversion-subtext {
+  font-size: 18px;
+  color: #cbd5e1;
+  margin-bottom: 60px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.conversion-box {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  padding: 60px;
+  border-radius: 20px;
+  max-width: 600px;
+  margin: auto;
+}
+
+.demo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.demo-form input,
+.demo-form select {
+  padding: 14px;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+}
+
+.demo-form button {
+  margin-top: 10px;
+}
+
+/* ================= GLOBAL ================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #0f172a;
+  color: #ffffff;
+  line-height: 1.6;
+}
+
+.container {
+  width: 85%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* ================= NAVIGATION ================= */
+
+.navbar {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  background: rgba(15,23,42,0.85);
+  backdrop-filter: blur(12px);
+  padding: 20px 0;
+  z-index: 1000;
+}
+
+.navbar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 20px;
+  color: #38bdf8;
+}
+
+
+.nav-links a {
+  margin-left: 30px;
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+
+.profile-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 32px;
+  cursor: pointer;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  background: rgba(255,255,255,0.08);
+  transition: background 0.2s;
+}
+.profile-icon:hover {
+  background: #38bdf8;
+}
+.profile-icon svg {
+  width: 26px;
+  height: 26px;
+  fill: #fff;
+  display: block;
+}
+
+.nav-links a:hover {
+  color: #38bdf8;
+}
+
+/* ================= HERO ================= */
+
+.hero {
+  position: relative;
+  padding: 200px 0 160px 0;
+  background:
+    linear-gradient(to right, rgba(15,23,42,0.95), rgba(15,23,42,0.6)),
+    url('background.png') center/cover no-repeat;
+}
+
+.hero-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero h1 {
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 32px;
+}
+
+.hero p {
+  font-size: 21px;
+  color: #cbd5e1;
+  margin-bottom: 16px;
+}
+
+.hero-buttons {
+  margin-top: 40px;
+  display: flex;
+  gap: 20px;
+}
+
+/* Floating Insight Card */
+
+.hero-card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  padding: 28px;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  min-width: 260px;
+}
+
+.hero-card h4 {
+  font-size: 18px;
+  margin-bottom: 12px;
+  color: #38bdf8;
+}
+
+.hero-card p {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+/* ================= BUTTONS ================= */
+
+.btn-primary {
+  background: #2563eb;
+  color: #fff;
+  padding: 15px 32px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  border: 1px solid #ffffff;
+  color: #ffffff;
+  padding: 15px 32px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+/* ================= PLATFORM CAPABILITIES ================= */
+
+.product-section {
+  background: #f8fafc;
+  color: #0f172a;
+  padding: 140px 0;
+}
+
+.product-section h2 {
+  text-align: center;
+  font-size: 48px;
+  margin-bottom: 80px;
+  font-weight: 700;
+}
+
+.product-grid {
+  display: flex;
+  gap: 40px;
+}
+
+.product-card {
+  flex: 1;
+  background: #0f172a;
+  padding: 60px 40px;
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+.product-card h3 {
+  color: #38bdf8;
+}
+.product-card .card-details p {
+  color: #cbd5e1;
+}
+
+.product-card h3 {
+  font-size: 24px;
+  transition: transform 0.4s ease;
+}
+
+/* Hidden initially */
+
+.card-details {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.card-details p {
+  margin-top: 20px;
+  font-size: 17px;
+  color: #475569;
+}
+
+/* Hover interaction */
+
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.12);
+}
+
+.product-card:hover .card-details {
+  opacity: 1;
+  max-height: 200px;
+}
+
+.product-card:hover h3 {
+  transform: translateY(-10px);
+}
+
+
+
+/* ================= TECHNOLOGY ================= */
+
+.section-dark {
+  padding: 120px 0;
+  text-align: center;
+  color: #fff;
+}
+
+.section-dark h2 {
+  font-size: 42px;
+  margin-bottom: 30px;
+  color: #fff !important;
+}
+
+.section-dark p {
+  font-size: 20px;
+  color: #cbd5e1;
+  max-width: 800px;
+  margin: auto;
+}
+
+/* ================= INSIGHTS ================= */
+
+.section-light {
+  padding: 120px 0;
+  background: #f8fafc;
+  color: #0f172a;
+  text-align: center;
+}
+
+.section-light h2 {
+  font-size: 42px;
+  margin-bottom: 30px;
+}
+
+.section-light p {
+  font-size: 18px;
+  color: #475569;
+}
+
+/* ================= CONTACT ================= */
+
+.contact-section {
+  background: #fff;
+  text-align: center;
+  padding: 120px 0;
+  color: #0f172a;
+}
+
+.contact-section h2 {
+  font-size: 42px;
+  margin-bottom: 30px;
+  color: #0f172a;
+}
+
+.contact-section p {
+  font-size: 18px;
+  color: #475569;
+  margin-bottom: 30px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+
+  .hero-wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+  }
+
+  .product-grid {
+    flex-direction: column;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .hero-card {
+    margin-top: 40px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+}
+
+</style>
+<!-- Executive Overview Panel Styles -->
+<style>
+.executive-overview-panel {
+  background: none;
+}
+.exec-overview-statement {
+  text-align: left;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  letter-spacing: 0.01em;
+}
+.exec-overview-boxes {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.exec-box {
+  flex: 1 1 200px;
+  min-width: 210px;
+  background: #17213a;
+  border: 1.5px solid #2563eb;
+  border-radius: 14px;
+  padding: 22px 22px 18px 22px;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 0 4px 24px rgba(56,189,248,0.08);
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.exec-box:hover, .exec-box.active {
+  border-color: #38bdf8;
+  box-shadow: 0 8px 32px rgba(56,189,248,0.18), 0 2px 16px rgba(15,23,42,0.18);
+  background: #1e293b;
+}
+.exec-box-title {
+  color: #38bdf8;
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  letter-spacing: 0.01em;
+}
+.exec-box-answer {
+  color: #cbd5e1;
+  font-size: 16px;
+  line-height: 1.5;
+  opacity: 0;
+  max-height: 0;
+  transform: translateY(18px);
+  pointer-events: none;
+  transition: opacity 0.38s cubic-bezier(.4,2,.6,1), max-height 0.38s cubic-bezier(.4,2,.6,1), transform 0.38s cubic-bezier(.4,2,.6,1);
+  will-change: opacity, transform, max-height;
+}
+.exec-box.active .exec-box-answer {
+  opacity: 1;
+  max-height: 200px;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+@media (max-width: 900px) {
+  .exec-overview-boxes {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .exec-box {
+    min-width: 0;
+    width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+<!-- TRIAL ACCESS MODAL -->
+<button id="trialAccessBtn" style="display:none;"></button>
+<div id="trialModal" class="demo-modal" style="display:none;">
+  <div class="demo-modal-content" style="background:#1e293b;color:#fff;">
+    <span id="closeTrialModal" class="demo-modal-close" style="cursor:pointer;font-size:28px;position:absolute;top:18px;right:24px;">&times;</span>
+    <h2 style="color:#38bdf8;margin-bottom:12px;">Request Secure Trial Environment Access</h2>
+    <p style="color:#cbd5e1;font-size:16px;margin-bottom:28px;">Tell us about your organisation so we can provision a tailored evaluation workspace aligned to your asset portfolio.</p>
+    <form class="trial-form" id="trialForm" style="display:flex;flex-direction:column;gap:18px;">
+      <input type="text" placeholder="Full Name" required style="padding:14px;border-radius:8px;border:none;font-size:16px;background:#17213a;color:#fff;">
+      <input type="email" placeholder="Business Email" required style="padding:14px;border-radius:8px;border:none;font-size:16px;background:#17213a;color:#fff;">
+      <input type="text" placeholder="Organisation Name" required style="padding:14px;border-radius:8px;border:none;font-size:16px;background:#17213a;color:#fff;">
+      <input type="text" placeholder="Job Title / Role" required style="padding:14px;border-radius:8px;border:none;font-size:16px;background:#17213a;color:#fff;">
+      <select required style="padding:14px;border-radius:8px;border:none;font-size:16px;background:#17213a;color:#fff;">
+        <option value="" disabled selected>Industry</option>
+        <option>Mining</option>
+        <option>Energy</option>
+        <option>Infrastructure</option>
+        <option>Other</option>
+      </select>
+      <select required style="padding:14px;border-radius:8px;border:none;font-size:16px;background:#17213a;color:#fff;">
+        <option value="" disabled selected>Asset Portfolio Size</option>
+        <option>Small</option>
+        <option>Mid</option>
+        <option>Large</option>
+        <option>Enterprise</option>
+      </select>
+      <select required style="padding:14px;border-radius:8px;border:none;font-size:16px;background:#17213a;color:#fff;">
+        <option value="" disabled selected>Primary Objective</option>
+        <option>Reduce Risk</option>
+        <option>Improve ROI</option>
+        <option>Governance</option>
+        <option>Feasibility Acceleration</option>
+      </select>
+      <button type="submit" class="btn-primary" style="margin-top:10px;">Submit Trial Request</button>
+    </form>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<div class="navbar">
+  <div class="container">
+    <div class="logo">
+      <img src="logo.png" alt="GeoAI Platform Logo" style="height:120px; width:120px; vertical-align:middle;">
+    </div>
+    <div style="display: flex; align-items: center;">
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#product-section">Platform Capabilities</a>
+        <a href="#technology">Technology</a>
+        <a href="#insights">Insights</a>
+        <a href="#roi-calculator">Value Impact Model</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <!-- Login/Sign Up and profile icon removed as requested -->
+    </style>
+    <script>
+    // Trial Access Modal Logic
+    document.addEventListener('DOMContentLoaded', function() {
+      var trialBtn = document.querySelector('.hero-buttons .btn-secondary');
+      var trialModal = document.getElementById('trialModal');
+      var closeTrialModal = document.getElementById('closeTrialModal');
+      var trialForm = document.getElementById('trialForm');
+      // Open modal
+      if (trialBtn) {
+        trialBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          trialModal.style.display = 'block';
+          trialModal.classList.add('fade-in');
+        });
+      }
+      // Close modal on X
+      if (closeTrialModal) {
+        closeTrialModal.addEventListener('click', function() {
+          trialModal.style.display = 'none';
+          trialModal.classList.remove('fade-in');
+        });
+      }
+      // Close modal on outside click
+      window.addEventListener('click', function(event) {
+        if (event.target === trialModal) {
+          trialModal.style.display = 'none';
+          trialModal.classList.remove('fade-in');
+        }
+      });
+      // Form submission
+      if (trialForm) {
+        trialForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          trialForm.style.display = 'none';
+          // Remove modal title and subtitle
+          var modalContent = trialForm.parentNode;
+          var modalTitle = modalContent.querySelector('h2');
+          var modalSubtitle = modalContent.querySelector('p');
+          if (modalTitle) modalTitle.style.display = 'none';
+          if (modalSubtitle) modalSubtitle.style.display = 'none';
+          var confirmation = document.createElement('div');
+          confirmation.style.padding = '32px 0';
+          confirmation.style.textAlign = 'center';
+          confirmation.innerHTML = '<h3 style="color:#38bdf8;margin-bottom:16px;">Thank you.</h3>' +
+            '<p style="color:#cbd5e1;font-size:17px;max-width:420px;margin:auto;">Our solutions team will review your request and provision secure evaluation access within 48 hours.</p>';
+          modalContent.appendChild(confirmation);
+        });
+      }
+    });
+    // Toggle profile dropdown
+    document.addEventListener('DOMContentLoaded', function() {
+      const icon = document.getElementById('profileIcon');
+      const dropdown = document.getElementById('profileDropdown');
+      document.addEventListener('click', function(e) {
+        if (icon && icon.contains(e.target)) {
+          dropdown.classList.toggle('show');
+        } else if (dropdown && !dropdown.contains(e.target)) {
+          dropdown.classList.remove('show');
+        }
+      });
+    });
+    </script>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="overview" style="scroll-margin-top: 160px;">
+  <div class="container">
+    <div class="hero-content">
+      <h1>Strategic Geospatial AI for Executive Asset Decisions</h1>
+      <!-- Executive Overview Panel Enhancement -->
+      <div class="executive-overview-panel" style="margin-bottom:32px;">
+        <div class="exec-overview-statement">
+          Gexplor360 is a spatial decision-support platform that integrates geological, environmental, infrastructure and regulatory intelligence into a unified data science environment. By combining advanced machine learning, predictive modelling and 3D spatial visualisation, it enables high-confidence exploration, responsible development and defensible investment decisions.
+        </div>
+        <div class="exec-overview-boxes">
+          <div class="exec-box" data-box="what-we-do">
+            <div class="exec-box-title">What We Do</div>
+            <div class="exec-box-answer">
+              We consolidate fragmented geological, environmental and infrastructure datasets into a unified spatial intelligence ecosystem that applies advanced machine learning to identify high-potential zones with measurable statistical confidence.
+            </div>
+          </div>
+          <div class="exec-box" data-box="what-platform-does">
+            <div class="exec-box-title">What the Platform Does</div>
+            <div class="exec-box-answer">
+              Gexplor360 integrates seismic surveys, drilling logs, satellite imagery, GIS layers, regulatory overlays and infrastructure context into a single analytical framework. It applies predictive modelling and 3D visualisation to optimise exploration targeting and site selection.
+            </div>
+          </div>
+          <div class="exec-box" data-box="who-for">
+            <div class="exec-box-title">Who It Is For</div>
+            <div class="exec-box-answer">
+              Exploration teams, resource executives, technical directors and infrastructure planners seeking to reduce uncertainty, improve targeting precision and strengthen capital allocation decisions.
+            </div>
+          </div>
+          <div class="exec-box" data-box="why-matters">
+            <div class="exec-box-title">Why It Matters</div>
+            <div class="exec-box-answer">
+              By reducing exploration guesswork and accelerating feasibility timelines, Gexplor360 strengthens ROI certainty, lowers capital exposure and delivers investor-ready, empirically defensible insights.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-buttons">
+        <a href="#roi-calculator" class="btn-secondary">Request Trial Access</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FLOATING BUTTON & MODAL (single instance) -->
+<button id="floatingDemoBtn" class="floating-demo-btn">Book Demo</button>
+<div id="demoModal" class="demo-modal">
+  <div class="demo-modal-content">
+    <span id="closeDemoModal" class="demo-modal-close">&times;</span>
+    <h2>Book a Live Demo</h2>
+    <form class="demo-form" id="demoForm">
+      <input type="text" placeholder="Full Name" required>
+      <input type="email" placeholder="Business Email" required>
+      <input type="text" placeholder="Company" required>
+      <select required>
+        <option value="" disabled selected>Industry</option>
+        <option>Mining</option>
+        <option>Energy</option>
+        <option>Infrastructure</option>
+        <option>Other</option>
+      </select>
+      <button type="submit" class="btn-primary">Request Demo</button>
+    </form>
+  </div>
+</div>
+<style>
+.floating-demo-btn {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 18px 38px;
+  font-size: 18px;
+  font-weight: 600;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  cursor: pointer;
+  z-index: 2000;
+  transition: background 0.2s, transform 0.2s;
+}
+.floating-demo-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+.demo-modal {
+  display: none;
+  position: fixed;
+  z-index: 2100;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background: rgba(15,23,42,0.85);
+  backdrop-filter: blur(6px);
+}
+.demo-modal-content {
+  background: var(--color-bg-modal);
+  margin: 80px auto;
+  padding: 40px 32px;
+  border-radius: 18px;
+  max-width: 520px;
+  color: var(--color-text);
+  position: relative;
+  box-shadow: var(--color-modal-shadow);
+}
+.demo-modal-close:hover {
+  color: var(--color-accent-secondary);
+}
+</style>
+<script>
+// Single modal open/close and confirmation logic
+document.addEventListener('DOMContentLoaded', function() {
+  const floatingDemoBtn = document.getElementById('floatingDemoBtn');
+  const demoModal = document.getElementById('demoModal');
+  const closeDemoModal = document.getElementById('closeDemoModal');
+  const demoForm = document.getElementById('demoForm');
+  floatingDemoBtn.addEventListener('click', function() {
+    demoModal.style.display = 'block';
+  });
+  closeDemoModal.addEventListener('click', function() {
+    demoModal.style.display = 'none';
+  });
+  window.addEventListener('click', function(event) {
+    if (event.target === demoModal) {
+      demoModal.style.display = 'none';
+    }
+  });
+  demoForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    demoForm.innerHTML = '<div class="demo-confirmation"><h3 style="color:#38bdf8;margin-bottom:16px;">Thank you!</h3><p>Your demo request has been submitted. Our team will contact you soon.</p></div>';
+  });
+});
+</script>
+
+<!-- PLATFORM CAPABILITIES -->
+<section class="product-section" id="product-section" style="scroll-margin-top: 160px;">
+  <div class="container">
+    <h2>Platform Capabilities</h2>
+
+    <div class="product-grid">
+
+      <div class="product-card">
+        <h3>Unified Data Intelligence</h3>
+        <div class="card-details">
+          <p>Integrate seismic, geophysical, drilling, satellite and regulatory datasets into a single trusted spatial environment, eliminating fragmentation and enabling defensible exploration intelligence.</p>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <h3>AI-Driven Prospectivity</h3>
+        <div class="card-details">
+          <p>Deploy advanced machine learning and predictive analytics to forecast high-value mineralisation zones with measurable precision — increasing discovery probability while reducing unnecessary field expenditure.</p>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <h3>Executive Decision Confidence</h3>
+        <div class="card-details">
+          <p>Translate predictive spatial insights into financially aligned strategies, enabling faster go/no-go decisions, improved capital efficiency and transparent board-level reporting.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<style>
+.product-card:hover {
+  transform: translateY(-14px) scale(1.03);
+  box-shadow: 0 40px 100px rgba(56,189,248,0.18), 0 30px 80px rgba(0,0,0,0.16);
+  border: 2px solid #38bdf8;
+}
+.product-card:hover .card-details {
+  opacity: 1;
+  max-height: 240px;
+  background: rgba(56,189,248,0.08);
+  border-radius: 12px;
+}
+.product-card:hover h3 {
+  transform: translateY(-14px) scale(1.04);
+  color: #2563eb;
+}
+</style>
+
+<!-- CONVERSION SECTION -->
+
+<!-- Floating Book Demo Button -->
+
+
+<style>
+.demo-modal {
+  display: none;
+  position: fixed;
+  z-index: 2100;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background: rgba(15,23,42,0.85);
+  backdrop-filter: blur(6px);
+}
+.demo-modal-content {
+  background: #1e293b;
+  margin: 80px auto;
+  padding: 40px 32px;
+  border-radius: 18px;
+  max-width: 520px;
+  color: #fff;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+}
+.demo-modal-close:hover {
+  color: #38bdf8;
+}
+</style>
+
+<script>
+// Modal open/close logic
+document.addEventListener('DOMContentLoaded', function() {
+  const bookDemoBtn = document.getElementById('bookDemoBtn');
+  const demoModal = document.getElementById('demoModal');
+  const closeDemoModal = document.getElementById('closeDemoModal');
+  bookDemoBtn.addEventListener('click', function() {
+    demoModal.style.display = 'block';
+  });
+  closeDemoModal.addEventListener('click', function() {
+    demoModal.style.display = 'none';
+  });
+  window.addEventListener('click', function(event) {
+    if (event.target === demoModal) {
+      demoModal.style.display = 'none';
+    }
+  });
+  // Optional: handle form submission with confirmation
+  const demoForm = document.querySelector('.demo-form');
+  if (demoForm) {
+    demoForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      demoForm.style.display = 'none';
+      const confirmation = document.createElement('div');
+      confirmation.className = 'demo-confirmation';
+      confirmation.innerHTML = '<h3 style="color:#38bdf8;margin-bottom:16px;">Thank you!</h3><p>Your demo request has been submitted. Our team will contact you soon.</p>';
+      demoForm.parentNode.appendChild(confirmation);
+    });
+  }
+});
+</script>
+
+<!-- TECHNOLOGY -->
+<section class="section-dark" id="technology" style="scroll-margin-top: 160px;">
+  <div class="container">
+    <h2>Technology Architecture</h2>
+    <p>Gexplor360 is built on a scalable, API-enabled architecture designed to process terabytes of geological, environmental and infrastructure data. Secure cloud-native ML pipelines, real-time data ingestion and governance-grade controls ensure audit-ready, transparent intelligence for exploration and infrastructure siting decisions.</p>
+    <div style="margin: 48px auto 32px auto; max-width: 900px; text-align: center;">
+      <img src="UML.png" alt="Platform UML Diagram" style="width:100%; max-width:800px; border-radius:16px; box-shadow:0 8px 32px rgba(56,189,248,0.10);">
+    </div>
+    <!-- ENTERPRISE AI PLATFORM ROADMAP -->
+    <div class="roadmap-section">
+      <div class="roadmap-steps">
+        <div class="roadmap-step" data-step="1">
+          <div class="roadmap-node">1</div>
+          <div class="roadmap-label">Data Sources</div>
+          <div class="step-popup" data-step="1">
+            <h4>Data Sources</h4>
+            <ul>
+              <li>Seismic Data</li>
+              <li>Satellite Imagery</li>
+              <li>Drilling Logs</li>
+              <li>GIS Layers</li>
+              <li>ERP Systems</li>
+            </ul>
+          </div>
+        </div>
+        <div class="roadmap-step" data-step="2">
+          <div class="roadmap-node">2</div>
+          <div class="roadmap-label">Integration Layer</div>
+          <div class="step-popup" data-step="2">
+            <h4>Integration Layer</h4>
+            <ul>
+              <li>API Gateway</li>
+              <li>ETL Pipelines</li>
+              <li>Cloud Data Lake</li>
+              <li>Real-Time Streaming</li>
+            </ul>
+          </div>
+        </div>
+        <div class="roadmap-step" data-step="3">
+          <div class="roadmap-node">3</div>
+          <div class="roadmap-label">AI / ML Engine</div>
+          <div class="step-popup" data-step="3">
+            <h4>AI / ML Engine</h4>
+            <ul>
+              <li>Spatial Modelling</li>
+              <li>Prospectivity AI</li>
+              <li>Risk Forecasting</li>
+              <li>3D Geological Modelling</li>
+            </ul>
+          </div>
+        </div>
+        <div class="roadmap-step" data-step="4">
+          <div class="roadmap-node">4</div>
+          <div class="roadmap-label">Decision Intelligence</div>
+          <div class="step-popup" data-step="4">
+            <h4>Decision Intelligence</h4>
+            <ul>
+              <li>Executive Dashboard</li>
+              <li>ROI Modelling</li>
+              <li>Feasibility Simulation</li>
+              <li>Scenario Planning</li>
+            </ul>
+          </div>
+        </div>
+        <div class="roadmap-step" data-step="5">
+          <div class="roadmap-node">5</div>
+          <div class="roadmap-label">Governance & Security</div>
+          <div class="step-popup" data-step="5">
+            <h4>Governance & Security</h4>
+            <ul>
+              <li>Role-Based Access</li>
+              <li>Encryption</li>
+              <li>Audit Logs</li>
+              <li>Compliance Controls</li>
+            </ul>
+          </div>
+        </div>
+        <div class="roadmap-gradient-line"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHTS -->
+<section class="section-light" id="insights" style="scroll-margin-top: 160px;">
+  <div class="container">
+    <h2>Insights & Case Studies</h2>
+    <p style="font-size:19px;color:#475569;margin-bottom:36px;max-width:900px;margin-left:auto;margin-right:auto;">
+      Discover how exploration and infrastructure teams are transforming fragmented spatial datasets into predictive intelligence that accelerates feasibility and improves capital efficiency.
+    </p>
+    <div style="display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-bottom:36px;">
+      <div style="background:#e0f2fe;color:#2563eb;border-radius:14px;padding:24px 32px;min-width:220px;max-width:320px;box-shadow:0 4px 24px rgba(56,189,248,0.08);font-size:17px;font-weight:500;text-align:left;">
+        Deliver actionable exploration intelligence in weeks, not months.
+      </div>
+      <div style="background:#e0f2fe;color:#2563eb;border-radius:14px;padding:24px 32px;min-width:220px;max-width:320px;box-shadow:0 4px 24px rgba(56,189,248,0.08);font-size:17px;font-weight:500;text-align:left;">
+        Identify high-probability mineral zones with defensible statistical confidence.
+      </div>
+      <div style="background:#e0f2fe;color:#2563eb;border-radius:14px;padding:24px 32px;min-width:220px;max-width:320px;box-shadow:0 4px 24px rgba(56,189,248,0.08);font-size:17px;font-weight:500;text-align:left;">
+        Reduce unnecessary drilling and operational expenditure.
+      </div>
+      <div style="background:#e0f2fe;color:#2563eb;border-radius:14px;padding:24px 32px;min-width:220px;max-width:320px;box-shadow:0 4px 24px rgba(56,189,248,0.08);font-size:17px;font-weight:500;text-align:left;">
+        Integrate environmental and regulatory overlays into targeting models.
+      </div>
+      <div style="background:#e0f2fe;color:#2563eb;border-radius:14px;padding:24px 32px;min-width:220px;max-width:320px;box-shadow:0 4px 24px rgba(56,189,248,0.08);font-size:17px;font-weight:500;text-align:left;">
+        Strengthen investor assurance through transparent, data-backed decision logic.
+      </div>
+    </div>
+    <p style="font-size:17px;color:#475569;max-width:900px;margin-left:auto;margin-right:auto;">
+      Each engagement demonstrates how unified spatial intelligence and advanced modelling reduce uncertainty, accelerate discovery timelines and unlock sustainable long-term resource value.
+    </p>
+  </div>
+</section>
+
+<!-- ROI / Value Calculator Section -->
+<section id="roi-calculator" style="background:#0f172a;padding:100px 0 80px 0;scroll-margin-top:160px;">
+  <div class="container" style="display:flex;flex-direction:column;align-items:center;">
+    <h2 style="color:#fff;font-size:38px;margin-bottom:16px;text-align:center;">Exploration Value Impact Model</h2>
+    <p style="color:#cbd5e1;font-size:18px;margin-bottom:36px;text-align:center;max-width:700px;">Model how predictive spatial intelligence can reduce risk exposure, accelerate feasibility and unlock measurable capital efficiency across your exploration portfolio.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:48px;align-items:stretch;justify-content:space-between;width:100%;">
+      <div style="flex:1 1 320px;max-width:480px;background:rgba(255,255,255,0.06);border-radius:18px;padding:40px 32px;margin-bottom:32px;">
+        <form id="roiForm" style="display:flex;flex-direction:column;gap:18px;">
+          <label style="color:#cbd5e1;font-size:16px;">Annual Budget ($):<input type="number" id="budgetInput" min="0" step="1000" required style="margin-top:6px;padding:12px;border-radius:8px;border:none;font-size:16px;background:#1e293b;color:#fff;"></label>
+          <label style="color:#cbd5e1;font-size:16px;">Feasibility Timeline (months):<input type="number" id="timelineInput" min="1" max="36" required style="margin-top:6px;padding:12px;border-radius:8px;border:none;font-size:16px;background:#1e293b;color:#fff;"></label>
+          <label style="color:#cbd5e1;font-size:16px;">Targeting Success Rate (%):<input type="number" id="successInput" min="1" max="100" required style="margin-top:6px;padding:12px;border-radius:8px;border:none;font-size:16px;background:#1e293b;color:#fff;"></label>
+          <label style="color:#cbd5e1;font-size:16px;">Annual CAPEX ($):<input type="number" id="capexInput" min="0" step="1000" required style="margin-top:6px;padding:12px;border-radius:8px;border:none;font-size:16px;background:#1e293b;color:#fff;"></label>
+          <button type="submit" class="btn-primary" style="margin-top:18px;">Calculate Value Unlock</button>
+        </form>
+      </div>
+      <div style="flex:1 1 320px;max-width:480px;background:rgba(255,255,255,0.08);border-radius:18px;padding:40px 32px;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:320px;">
+        <div id="roiSummary">
+          <h3 style="color:#38bdf8;font-size:22px;margin-bottom:18px;">Estimated Annual Value Unlock</h3>
+          <p style="font-size:28px;font-weight:700;color:#38bdf8;">$0</p>
+          <ul style="color:#cbd5e1;font-size:16px;margin-top:18px;list-style:disc inside;text-align:left;">
+            <li>20% reduction in feasibility timeline</li>
+            <li>15% improvement in targeting accuracy</li>
+            <li>10% CAPEX efficiency gain</li>
+          </ul>
+          <p style="margin-top:24px;color:#cbd5e1;font-size:15px;">Strategic impact: Accelerate asset delivery, reduce risk, and unlock capital efficiency.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // ROI Calculator logic
+    document.addEventListener('DOMContentLoaded', function() {
+      var roiForm = document.getElementById('roiForm');
+      var roiSummary = document.getElementById('roiSummary');
+      var budgetInput = document.getElementById('budgetInput');
+      var timelineInput = document.getElementById('timelineInput');
+      var successInput = document.getElementById('successInput');
+      var capexInput = document.getElementById('capexInput');
+      roiForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var budget = parseFloat(budgetInput.value) || 0;
+        var timeline = parseFloat(timelineInput.value) || 0;
+        var success = parseFloat(successInput.value) || 0;
+        var capex = parseFloat(capexInput.value) || 0;
+        // Calculation assumptions
+        var timelineValue = (budget * 0.20) * (timeline/12); // 20% reduction in timeline
+        var targetingValue = (budget * 0.15) * (success/100); // 15% improvement in targeting
+        var capexValue = capex * 0.10; // 10% CAPEX efficiency
+        var totalValue = Math.round(timelineValue + targetingValue + capexValue);
+        roiSummary.innerHTML =
+          '<h3 style="color:#38bdf8;font-size:22px;margin-bottom:18px;">Estimated Annual Value Unlock</h3>' +
+          '<p style="font-size:28px;font-weight:700;color:#38bdf8;">$' + totalValue.toLocaleString() + '</p>' +
+          '<ul style="color:#cbd5e1;font-size:16px;margin-top:18px;list-style:disc inside;text-align:left;">' +
+            '<li>20% reduction in feasibility timeline</li>' +
+            '<li>15% improvement in targeting accuracy</li>' +
+            '<li>10% CAPEX efficiency gain</li>' +
+          '</ul>' +
+          '<p style="margin-top:24px;color:#cbd5e1;font-size:15px;">Strategic impact: Accelerate asset delivery, reduce risk, and unlock capital efficiency.</p>';
+      });
+    });
+  </script>
+</section>
+
+<!-- CONTACT -->
+<style>
+/* === ROADMAP SECTION === */
+.roadmap-section {
+  margin: 64px auto 0 auto;
+  max-width: 1100px;
+  padding: 32px 0 64px 0;
+  background: none;
+}
+.roadmap-steps {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin: 0 auto;
+  max-width: 950px;
+  min-height: 120px;
+  z-index: 1;
+}
+.roadmap-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+}
+.roadmap-node {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #172554;
+  box-shadow: 0 0 0 0 #38bdf8, 0 0 16px 4px rgba(56,189,248,0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #38bdf8;
+  margin-bottom: 16px;
+  transition: box-shadow 0.3s, transform 0.3s;
+  border: 2.5px solid #38bdf8;
+}
+.roadmap-step.active .roadmap-node,
+.roadmap-step:active .roadmap-node {
+  box-shadow: 0 0 0 8px rgba(56,189,248,0.18), 0 0 32px 8px #38bdf8;
+  transform: scale(1.13);
+  background: #1e293b;
+}
+.roadmap-label {
+  color: #cbd5e1;
+  font-size: 1.08rem;
+  font-weight: 500;
+  margin-top: 2px;
+  text-align: center;
+  max-width: 120px;
+}
+.roadmap-gradient-line {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 27px;
+  height: 8px;
+  z-index: 0;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #38bdf8 0%, #2563eb 50%, #38bdf8 100%);
+  filter: blur(1.5px) brightness(1.2);
+  animation: roadmap-gradient-move 3.5s linear infinite alternate;
+}
+@keyframes roadmap-gradient-move {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+/* Remove old roadmap-popups and roadmap-popup styles */
+
+/* New popup styles for step-popup inside roadmap-step */
+.step-popup {
+  position: absolute;
+  left: 50%;
+  top: 72px;
+  transform: translateX(-50%) translateY(24px) scale(0.98);
+  min-width: 260px;
+  max-width: 340px;
+  background: #1e293b;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(56,189,248,0.18), 0 2px 16px rgba(15,23,42,0.18);
+  color: #fff;
+  padding: 28px 28px 20px 28px;
+  opacity: 0;
+  pointer-events: none;
+  border: 1.5px solid #38bdf8;
+  font-size: 1.08rem;
+  box-sizing: border-box;
+  z-index: 10;
+  transition: opacity 0.35s cubic-bezier(.4,2,.6,1), transform 0.35s cubic-bezier(.4,2,.6,1);
+}
+.step-popup.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0) scale(1.04);
+}
+.step-popup h4 {
+  color: #38bdf8;
+  margin-bottom: 12px;
+  font-size: 1.18rem;
+  font-weight: 700;
+}
+.step-popup ul {
+  list-style: disc inside;
+  color: #cbd5e1;
+  margin: 0 0 0 8px;
+  padding: 0;
+}
+.step-popup li {
+  margin-bottom: 7px;
+  font-size: 1.01rem;
+}
+@media (max-width: 900px) {
+  .roadmap-steps {
+    flex-direction: column;
+    align-items: center;
+    min-height: 420px;
+    height: auto;
+  }
+  .roadmap-step {
+    flex-direction: row;
+    margin-bottom: 38px;
+    align-items: center;
+    width: 100%;
+    justify-content: flex-start;
+    position: relative;
+  }
+  .roadmap-node {
+    margin-bottom: 0;
+    margin-right: 18px;
+  }
+  .roadmap-label {
+    margin-top: 0;
+    text-align: left;
+  }
+  .roadmap-gradient-line {
+    left: 24px;
+    right: 24px;
+    top: unset;
+    bottom: 0;
+    width: auto;
+    height: 8px;
+    background: linear-gradient(90deg, #38bdf8 0%, #2563eb 50%, #38bdf8 100%);
+  }
+  .step-popup {
+    left: 50%;
+    top: 62px;
+    transform: translateX(-50%) translateY(24px) scale(0.98);
+    min-width: 220px;
+    max-width: 98vw;
+    padding: 20px 12px 16px 12px;
+  }
+}
+</style>
+<script>
+// Roadmap interactivity (popup inside each step, slide up, only one active)
+document.addEventListener('DOMContentLoaded', function() {
+  const steps = document.querySelectorAll('.roadmap-step');
+  const popups = document.querySelectorAll('.step-popup');
+  let activeStep = null;
+  function openPopup(stepNum) {
+    steps.forEach(s => s.classList.remove('active'));
+    popups.forEach(p => p.classList.remove('active'));
+    const step = document.querySelector('.roadmap-step[data-step="' + stepNum + '"]');
+    const popup = step ? step.querySelector('.step-popup[data-step="' + stepNum + '"]') : null;
+    if (step && popup) {
+      step.classList.add('active');
+      popup.classList.add('active');
+      activeStep = stepNum;
+    }
+  }
+  steps.forEach(step => {
+    step.addEventListener('click', function(e) {
+      const stepNum = this.getAttribute('data-step');
+      if (activeStep === stepNum) {
+        steps.forEach(s => s.classList.remove('active'));
+        popups.forEach(p => p.classList.remove('active'));
+        activeStep = null;
+      } else {
+        openPopup(stepNum);
+      }
+    });
+    step.addEventListener('touchstart', function(e) {
+      e.preventDefault();
+      const stepNum = this.getAttribute('data-step');
+      if (activeStep === stepNum) {
+        steps.forEach(s => s.classList.remove('active'));
+        popups.forEach(p => p.classList.remove('active'));
+        activeStep = null;
+      } else {
+        openPopup(stepNum);
+      }
+    }, {passive: false});
+  });
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.roadmap-step')) {
+      steps.forEach(s => s.classList.remove('active'));
+      popups.forEach(p => p.classList.remove('active'));
+      activeStep = null;
+    }
+  });
+});
+</script>
+<section class="contact-section" id="contact" style="scroll-margin-top: 160px;">
+  <div class="container">
+    <h2>Contact Us</h2>
+    <p>Schedule a strategic briefing to explore how AI-powered decision infrastructure can transform your asset strategy.</p>
+    <!-- Logo added to Contact Us section -->
+    <div style="margin-top:32px;">
+      <img src="logo.png" alt="GeoAI Platform Logo" style="height:150px; width:150px; margin-bottom:18px; display:block; margin-left:auto; margin-right:auto;">
+      <a href="https://www.linkedin.com/company/geodatadecisions/posts/?feedView=all" target="_blank" rel="noopener" style="color:#38bdf8;font-size:18px;text-decoration:underline;font-weight:600;">Visit our LinkedIn page</a>
+    </div>
+  </div>
+</section>
+
+</body>
+<script>
+// Executive Overview Panel Interactivity
+document.addEventListener('DOMContentLoaded', function() {
+  var boxes = document.querySelectorAll('.exec-box');
+  var lastActive = null;
+  function activateBox(box) {
+    boxes.forEach(function(b) { b.classList.remove('active'); });
+    if (box) box.classList.add('active');
+    lastActive = box;
+  }
+  boxes.forEach(function(box) {
+    box.addEventListener('mouseenter', function() {
+      activateBox(box);
+    });
+    box.addEventListener('mouseleave', function() {
+      activateBox(null);
+    });
+    box.addEventListener('touchstart', function(e) {
+      e.preventDefault();
+      if (lastActive === box) {
+        activateBox(null);
+      } else {
+        activateBox(box);
+      }
+    }, {passive: false});
+    box.addEventListener('click', function(e) {
+      if (lastActive === box) {
+        activateBox(null);
+      } else {
+        activateBox(box);
+      }
+    });
+  });
+});
+</script>
+</html>
